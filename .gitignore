@@ -1,0 +1,5 @@
+/testis
+.DS_Store
+private.json
+*.part
+__pycache__/
