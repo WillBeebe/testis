@@ -2,7 +2,7 @@
 
 An owner asks a specific witness to reproduce a result. Both sign their own outputs for the same request. Testis checks the replies against the owner's chosen source, recipe and keys, then compares both files with [Speculum](https://github.com/WillBeebe/speculum).
 
-Testis is an experimental part of the [infrastructure for cooperation](https://github.com/WillBeebe/nexum/blob/main/docs/ECOSYSTEM_ROADMAP.md). It works offline. Operators choose their own transport and decide whether to do the work.
+Testis is a Tier 1 tool in the [infrastructure for cooperation](https://github.com/WillBeebe/nexum/blob/main/docs/ECOSYSTEM_ROADMAP.md). It works offline. Operators choose their own transport and decide whether to do the work.
 
 ## Try it
 
