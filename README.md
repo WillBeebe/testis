@@ -4,6 +4,16 @@ An owner asks a specific witness to reproduce a result. Both sign their own outp
 
 Testis is a Tier 1 tool in the [infrastructure for cooperation](https://github.com/WillBeebe/nexum/blob/main/docs/ECOSYSTEM_ROADMAP.md). It works offline. Operators choose their own transport and decide whether to do the work.
 
+## One checkout for all three commands
+
+Testis now maintains [Tessera](tessera/) for identity pairing and [Forma](forma/) for recipe builds alongside the challenge verifier. The executable names, pair fingerprints, recipe format and report schemas remain compatible. Existing installations can use their original pins.
+
+```sh
+go build -o ./bin/ ./cmd/testis ./cmd/tessera ./cmd/forma
+```
+
+For Go imports, use `github.com/WillBeebe/testis/tessera` and `github.com/WillBeebe/testis/forma`. The root package retains `testis.Pair` and delegates its validation to Tessera.
+
 ## Try it
 
 Use Go 1.26 or later. The demo generates two temporary identities on this machine and compares the results of a small deterministic calculation.
@@ -17,8 +27,8 @@ The [five-project exercise](https://github.com/WillBeebe/casus#run-the-five-proj
 
 ## Run a reproduction
 
-1. Use [Tessera](https://github.com/WillBeebe/tessera) to pair an owner and a witness. Each retains their own private key and independently confirms the public IDs and fingerprint of `pair.json`.
-2. Agree on a source file and a recipe, for example a [Forma](https://github.com/WillBeebe/forma) plan. Each side supplies its own reviewed local copies. Keep inputs and output paths in operator-controlled directories.
+1. Use [Tessera](tessera/) to pair an owner and a witness. Each retains their own private key and independently confirms the public IDs and fingerprint of `pair.json`.
+2. Agree on a source file and a recipe, for example a [Forma](forma/) plan. Each side supplies its own reviewed local copies. Keep inputs and output paths in operator-controlled directories.
 3. Build `go build -o testis ./cmd/testis` on each side. The commands below use Bash. Set `PIN` to your independently retained lowercase pair fingerprint. Define this function on both sides.
 
 ```bash

@@ -14,6 +14,7 @@ import (
 
 	"github.com/WillBeebe/nexum/v3/nex"
 	"github.com/WillBeebe/speculum"
+	"github.com/WillBeebe/testis/tessera"
 )
 
 const (
@@ -25,16 +26,10 @@ const (
 
 // Pair is the tessera/pair/v1 record. It is a local trust input, never a
 // credential supplied by the person asking for a build.
-type Pair struct {
-	Schema  string     `json:"schema"`
-	Owner   nex.Public `json:"owner"`
-	Witness nex.Public `json:"witness"`
-}
+type Pair tessera.Pair
 
 func (p Pair) Validate() error {
-	if p.Schema != "tessera/pair/v1" || speculum.ValidatePublicKey(p.Owner) != nil ||
-		speculum.ValidatePublicKey(p.Witness) != nil || speculum.SameSigner(p.Owner, p.Witness) ||
-		bytes.Equal(p.Owner.Encryption, p.Witness.Encryption) {
+	if err := tessera.Pair(p).Validate(); err != nil {
 		return errors.New("expected two independently pinned, distinct Tessera identities")
 	}
 	return nil
