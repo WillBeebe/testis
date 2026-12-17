@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f8f9fc" media="(prefers-color-scheme: light)">
+<title>Testis — Ask a witness to reproduce it</title>
+<meta name="description" content="An owner asks one specific witness to reproduce a result. Both sign their own outputs for the same request, and Testis compares them.">
+<link rel="canonical" href="https://catena.fyi/testis/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://catena.fyi/testis/">
+<meta property="og:title" content="Testis — Ask a witness to reproduce it">
+<meta property="og:description" content="An owner asks one specific witness to reproduce a result. Both sign their own outputs for the same request, and Testis compares them.">
+<meta property="og:image" content="https://catena.fyi/testis/favicon.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="icon" type="image/png" href="./favicon.png" sizes="128x128">
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="stylesheet" href="./style.css">
+<script src="./site.js" defer></script>
+</head>
+<body>
+<div class="site" data-page="lead" data-name="Testis" data-default="verdict" style="--accent-l:#3348b8;--accent-d:#9db0ff;--second-l:#0a7362;--second-d:#59d7b3">
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="wrap top">
+<a class="brand" href="#challenge" aria-label="Testis home">
+<svg aria-hidden="true" width="34" height="34" viewBox="0 0 36 36" fill="none" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"><path class="mk-a" d="M3 18c4-7 9-10 15-10s11 3 15 10c-4 7-9 10-15 10S7 25 3 18Z"/><circle class="mk-b" cx="18" cy="18" r="4.2"/></svg>testis</a>
+<nav class="primary" aria-label="Testis">
+  <a href="#challenge">Challenge</a><a href="#inspector">Inspector</a><a href="#guide">Guide</a>
+</nav>
+<nav class="network" aria-label="Ecosystem"><a href="https://catena.fyi/" target="_blank" rel="noopener">Catena ↗</a><a href="https://nexum.fyi/" target="_blank" rel="noopener">Nexum ↗</a><a href="https://comlink.fyi/" target="_blank" rel="noopener">Comlink ↗</a><a href="https://nectere.fyi/" target="_blank" rel="noopener">Nectere ↗</a><a href="https://github.com/WillBeebe/testis" target="_blank" rel="noopener">GitHub ↗</a></nav>
+<a class="action" data-brief href="./agents.md"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M4 13H3a1 1 0 0 1-1-1V4a2 2 0 0 1 2-2h8a1 1 0 0 1 1 1v1"/></svg>Copy setup brief</a>
+</div></header>
+<div class="wrap shell">
+<div role="status" class="copy-status"></div>
+<textarea id="agent-instructions" class="brief-field" hidden readonly aria-label="Setup brief"># Try Testis locally
+
+An owner asks one specific witness to reproduce a result. Both sign their own outputs for the same request, and Testis compares them.
+
+- Source: https://github.com/WillBeebe/testis
+- Collection: https://catena.fyi (Catena, infrastructure for verifiable multi-agent cooperation)
+
+## Get Testis
+
+Use Git and Go 1.26 or newer. One checkout builds all three commands.
+
+```sh
+git clone https://github.com/WillBeebe/testis.git
+cd testis
+go build -o ./bin/ ./cmd/testis ./cmd/tessera ./cmd/forma
+```
+
+## Run the demo
+
+The demo generates two temporary identities on this machine and compares the results of a small deterministic calculation.
+
+```sh
+go run ./cmd/testis demo
+```
+
+## Run a reproduction
+
+Define this helper on both sides and set `PIN` to your independently retained pair fingerprint. The owner issues the request, builds and signs the result.
+
+This step needs a pair file, a recipe and keys held by two operators. Follow the guide: https://github.com/WillBeebe/testis#run-a-reproduction
+
+```sh
+check() {
+  local op="$1"
+  shift
+  ./testis "$op" --pair pair.json --pair-sha256 "$PIN" \
+    --source main.go --recipe recipe.json --request request.json "$@"
+}
+check request --key owner/private.json
+forma build --source main.go --recipe recipe.json --out original
+check respond --role owner --key owner/private.json --artifact original --reply owner.json
+```
+
+## Limits
+
+Keep sensitive inputs local and never transmit a private key. Testis runs no build commands and grants no execution authority.
+</textarea>
+<noscript><p>Read the walkthrough below or <a href="./agents.md">open the setup brief</a>. The interactive checks need JavaScript.</p></noscript>
+<main id="main" tabindex="-1">
+<section class="view" id="challenge" aria-label="Challenge">
+  <div class="eyebrow lead">Go CLI · with Tessera &amp; Forma &nbsp; / &nbsp; Experimental</div>
+  <h1 tabindex="-1">Ask a witness to reproduce it.</h1>
+  <p class="deck">An owner asks one specific witness to reproduce a result. Both sign their own outputs for the same request. Testis checks the replies against the owner’s source, recipe and keys, then compares the files.</p>
+  <div class="panel">
+    <div class="bar between">
+      <span><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><path d="M5 6v8m2 0h3q5 0 5-5V6"/><circle cx="5" cy="4" r="2"/><circle cx="15" cy="4" r="2"/><circle cx="5" cy="16" r="2"/></svg>One request, two signed replies</span>
+      <span class="sub">testis <span class="path">/ compare</span></span>
+    </div>
+    <div class="map" data-active="verdict">
+      <svg class="lines" viewBox="0 0 1000 320" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true">
+<g class="branch c-accent" data-branch="owner">
+<path d="M 0 160 C 156 120 185 98 378 58 M 622 58 C 815 18 844 200 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 124 185 94 378 58 M 622 58 C 815 22 844 196 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 128 185 90 378 58 M 622 58 C 815 26 844 192 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 132 185 86 378 58 M 622 58 C 815 30 844 188 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 136 185 82 378 58 M 622 58 C 815 34 844 184 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 140 185 78 378 58 M 622 58 C 815 38 844 180 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 144 185 74 378 58 M 622 58 C 815 42 844 176 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 148 185 70 378 58 M 622 58 C 815 46 844 172 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 152 185 66 378 58 M 622 58 C 815 50 844 168 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 156 185 62 378 58 M 622 58 C 815 54 844 164 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 160 185 58 378 58 M 622 58 C 815 58 844 160 1000 160" stroke-opacity=".82"/>
+<path d="M 0 160 C 156 164 185 54 378 58 M 622 58 C 815 62 844 156 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 168 185 50 378 58 M 622 58 C 815 66 844 152 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 172 185 46 378 58 M 622 58 C 815 70 844 148 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 176 185 42 378 58 M 622 58 C 815 74 844 144 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 180 185 38 378 58 M 622 58 C 815 78 844 140 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 184 185 34 378 58 M 622 58 C 815 82 844 136 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 188 185 30 378 58 M 622 58 C 815 86 844 132 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 192 185 26 378 58 M 622 58 C 815 90 844 128 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 196 185 22 378 58 M 622 58 C 815 94 844 124 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 200 185 18 378 58 M 622 58 C 815 98 844 120 1000 160" stroke-opacity=".28"/>
+</g>
+<g class="branch c-mint" data-branch="witness">
+<path d="M 0 160 C 156 120 185 200 378 160 M 622 160 C 815 120 844 200 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 124 185 196 378 160 M 622 160 C 815 124 844 196 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 128 185 192 378 160 M 622 160 C 815 128 844 192 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 132 185 188 378 160 M 622 160 C 815 132 844 188 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 136 185 184 378 160 M 622 160 C 815 136 844 184 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 140 185 180 378 160 M 622 160 C 815 140 844 180 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 144 185 176 378 160 M 622 160 C 815 144 844 176 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 148 185 172 378 160 M 622 160 C 815 148 844 172 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 152 185 168 378 160 M 622 160 C 815 152 844 168 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 156 185 164 378 160 M 622 160 C 815 156 844 164 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 160 185 160 378 160 M 622 160 C 815 160 844 160 1000 160" stroke-opacity=".82"/>
+<path d="M 0 160 C 156 164 185 156 378 160 M 622 160 C 815 164 844 156 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 168 185 152 378 160 M 622 160 C 815 168 844 152 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 172 185 148 378 160 M 622 160 C 815 172 844 148 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 176 185 144 378 160 M 622 160 C 815 176 844 144 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 180 185 140 378 160 M 622 160 C 815 180 844 140 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 184 185 136 378 160 M 622 160 C 815 184 844 136 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 188 185 132 378 160 M 622 160 C 815 188 844 132 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 192 185 128 378 160 M 622 160 C 815 192 844 128 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 196 185 124 378 160 M 622 160 C 815 196 844 124 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 200 185 120 378 160 M 622 160 C 815 200 844 120 1000 160" stroke-opacity=".28"/>
+</g>
+<g class="branch c-second" data-branch="compare">
+<path d="M 0 160 C 156 120 185 302 378 262 M 622 262 C 815 222 844 200 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 124 185 298 378 262 M 622 262 C 815 226 844 196 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 128 185 294 378 262 M 622 262 C 815 230 844 192 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 132 185 290 378 262 M 622 262 C 815 234 844 188 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 136 185 286 378 262 M 622 262 C 815 238 844 184 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 140 185 282 378 262 M 622 262 C 815 242 844 180 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 144 185 278 378 262 M 622 262 C 815 246 844 176 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 148 185 274 378 262 M 622 262 C 815 250 844 172 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 152 185 270 378 262 M 622 262 C 815 254 844 168 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 156 185 266 378 262 M 622 262 C 815 258 844 164 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 160 185 262 378 262 M 622 262 C 815 262 844 160 1000 160" stroke-opacity=".82"/>
+<path d="M 0 160 C 156 164 185 258 378 262 M 622 262 C 815 266 844 156 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 168 185 254 378 262 M 622 262 C 815 270 844 152 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 172 185 250 378 262 M 622 262 C 815 274 844 148 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 176 185 246 378 262 M 622 262 C 815 278 844 144 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 180 185 242 378 262 M 622 262 C 815 282 844 140 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 184 185 238 378 262 M 622 262 C 815 286 844 136 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 188 185 234 378 262 M 622 262 C 815 290 844 132 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 192 185 230 378 262 M 622 262 C 815 294 844 128 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 196 185 226 378 262 M 622 262 C 815 298 844 124 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 200 185 222 378 262 M 622 262 C 815 302 844 120 1000 160" stroke-opacity=".28"/>
+</g>
+</svg>
+      <a href="#challenge/request" class="hub start t-accent" data-node="request">
+        <span class="emblem"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 3h11l6 6v20H8zM19 3v6h6M12 16h9M12 21h9"/></svg></span>
+        <span class="name">Request<small>Signed · 24 hours</small></span></a>
+      <div class="checks"><a href="#challenge/owner" data-node="owner" class="t-ok"><svg class="badge" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Owner reply<small>Signed</small></span></a><a href="#challenge/witness" data-node="witness" class="t-ok"><svg class="badge" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Witness reply<small>Signed</small></span></a><a href="#challenge/compare" data-node="compare" class="t-ok"><svg class="badge" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Compare files<small>Match</small></span></a></div>
+      <a href="#challenge/verdict" class="hub end t-ok" data-node="verdict">
+        <span class="emblem"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 16c4-6 9-9 14-9s10 3 14 9c-4 6-9 9-14 9S6 22 2 16Z"/><circle cx="16" cy="16" r="4"/></svg></span>
+        <span class="name">Verdict<small>reproduced</small></span></a>
+    </div>
+    <div class="outcome between"><div role="status"><p data-caption="request"><strong>One request names one witness.</strong> The owner signs a request with a fresh nonce, the witness ID and digests of the exact input files.</p><p data-caption="owner"><strong>The owner builds and signs first.</strong> The owner builds locally and signs a reply that binds the request, its role and its artifact.</p><p data-caption="witness"><strong>The witness builds its own copy.</strong> The witness reviews its own inputs, builds and signs a reply bound to the same request.</p><p data-caption="compare"><strong>Signed digests first, then the bytes.</strong> The owner can check the signed digest and size before accepting a transfer, then compare the actual files.</p><p data-caption="verdict" class="is-default"><strong>Reproduced.</strong> Both files match their signed replies and each other.</p></div>
+      <a class="more inspect-link" href="#inspector/verdict">Inspect evidence →</a>
+    </div>
+  </div>
+  <div class="foot between"><a href="https://github.com/WillBeebe/testis#run-a-reproduction" target="_blank" rel="noopener">View the operator guide ↗</a><a href="#guide">Run it locally →</a></div>
+  <div class="features"><div><h3>Four verdicts</h3><p>A missing witness, invalid evidence and a genuine disagreement are different outcomes with different exit codes.</p></div><div><h3>Replies stay with their request</h3><p>A signed reply is bound to one request ID. In a two-host rehearsal, Testis rejected replay against 32 other requests.</p></div><div><h3>One checkout, three commands</h3><p>Testis now maintains Tessera for identity pairing and Forma for recipe builds beside the challenge verifier.</p></div></div>
+</section>
+
+<section class="view" id="inspector" aria-label="Inspector">
+  <h1 tabindex="-1">Inspect the challenge.</h1>
+  <p class="deck">See what the owner asked for, what each side signed and how the four verdicts differ.</p>
+  <div class="panel">
+    <div class="bar between"><span class="eyebrow">One request, two signed replies</span><span class="sub">Example records · operator guide</span></div>
+    <div class="split">
+      <nav class="timeline interactive" aria-label="Evidence records"><a href="#inspector/request" data-step="request"><i></i><span>Request<small>Signed · 24 hours</small></span></a><a href="#inspector/owner" data-step="owner"><i></i><span>Owner reply<small>Signed</small></span></a><a href="#inspector/witness" data-step="witness"><i></i><span>Witness reply<small>Signed</small></span></a><a href="#inspector/compare" data-step="compare"><i></i><span>Compare files<small>Match</small></span></a><a href="#inspector/verdict" data-step="verdict"><i></i><span>Verdict<small>reproduced</small></span></a></nav>
+      <div class="reading">
+        <div aria-live="polite">
+        <article data-record="request" class="t-accent">
+          <div class="between"><span class="eyebrow">Record 01 / 05</span>
+            <span class="status">Signed · 24 hours</span></div>
+          <h2>One request names one witness</h2><p>The request is a signed Nexum work packet and its hash is the request ID. It is valid for 24 hours from issuance, including reply verification. The witness checks it before deciding whether to build.</p>
+          <dl><dt>Command</dt><dd>testis request</dd><dt>Request ID</dt><dd>Hash of the signed packet</dd></dl>
+          
+        </article>
+        <article data-record="owner" class="t-ok">
+          <div class="between"><span class="eyebrow">Record 02 / 05</span>
+            <span class="status">Signed</span></div>
+          <h2>The owner builds and signs first</h2><p>Send the witness only the request and the approved public inputs. Each side supplies its own reviewed local copies of the source and the recipe.</p>
+          <dl><dt>Command</dt><dd>testis respond --role owner</dd><dt>Sent to the witness</dt><dd>Request · public inputs</dd></dl>
+          
+        </article>
+        <article data-record="witness" class="t-ok">
+          <div class="between"><span class="eyebrow">Record 03 / 05</span>
+            <span class="status">Signed</span></div>
+          <h2>The witness builds its own copy</h2><p>The reply binds the request ID, the role and the artifact in a signed Speculum attestation. Testis rejects replies from other requests. If the witness reply is absent, the verdict is <code>unavailable</code> and the owner result still verifies.</p>
+          <dl><dt>Command</dt><dd>testis respond --role witness</dd><dt>No reply</dt><dd>unavailable · exit 3</dd></dl>
+          
+        </article>
+        <article data-record="compare" class="t-ok">
+          <div class="between"><span class="eyebrow">Record 04 / 05</span>
+            <span class="status">Match</span></div>
+          <h2>Signed digests first, then the bytes</h2><p>Portus can resume a locally approved delivery of the replica. Once it is present, Testis compares both files with Speculum. Valid signatures over different outputs give <code>signed_mismatch</code>.</p>
+          <dl><dt>Command</dt><dd>testis compare</dd><dt>Different outputs</dt><dd>signed_mismatch · exit 2</dd></dl>
+          
+        </article>
+        <article data-record="verdict" class="t-ok">
+          <div class="between"><span class="eyebrow">Record 05 / 05</span>
+            <span class="status">reproduced</span></div>
+          <h2>Reproduced</h2><p>There are four verdicts: <code>reproduced</code>, <code>unverifiable</code>, <code>signed_mismatch</code> and <code>unavailable</code>. Each command prints one <code>agent-report/v1</code> object. Never use a report alone to authorize work.</p>
+          <dl><dt>Result</dt><dd>exit 0 · reproduced</dd><dt>Failed pin or signature</dt><dd>unverifiable · exit 1</dd></dl>
+          
+        </article></div>
+        <p class="hint byte-help">Run the demo in the guide to generate two temporary identities and compare a small deterministic result.</p>
+        <div class="between actions interactive"><a class="see-node" href="#challenge">← View in challenge</a><a class="more next" href="#inspector/witness">Next record →</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="notes"><details><summary>What did the two-host rehearsal show?</summary><p>macOS on Arm and Linux on x86-64 built the same 2,753,256-byte executable. Testis verified both files, located a one-byte difference in a separate signed test and rejected replay against 32 other requests. Both hosts rejected the old request after adopting a new Tessera witness identity.</p><p>One administrator controlled both hosts.</p></details><details><summary>What does a match not establish?</summary><p>Files prove what each signer presented. Two keys can belong to one person, and an operator could sign an output they did not build. Establish independence, review the build environment and retain both original replies outside Testis.</p></details><details><summary>Does Testis run the build?</summary><p>No. Testis runs no build commands and grants no execution authority. Operators choose their own transport and decide whether to do the work.</p></details><details><summary>How does Nectere use it?</summary><p>A coordinator can commit a task to Testis and Speculum reproduction before leasing it. The evidence returns in the <code>reproduction</code> slot, and Nectere checks the signed replies and both build files at submission and acceptance.</p></details></div>
+</section>
+
+<section class="view" id="guide" aria-label="Guide">
+  <div class="opening">
+    <div>
+      <div class="eyebrow">Testis &nbsp; / &nbsp; Quick start</div>
+      <h1 tabindex="-1">Your first<br><em>witness.</em></h1>
+      <p class="deck">Run the demo with two temporary identities. Then follow the operator guide with a real owner and witness.</p>
+    </div>
+    <svg viewBox="0 0 512 320" aria-hidden="true" class="engraving" fill="none" stroke="currentColor" stroke-width="1">
+<g class="e-a">
+<path d="M34.0 160Q256 -104.0 478.0 160Q256 424.0 34.0 160Z"/>
+<path d="M43.5 160Q256 -91.6 468.5 160Q256 411.6 43.5 160Z"/>
+<path d="M53.0 160Q256 -79.2 459.0 160Q256 399.2 53.0 160Z"/>
+<path d="M62.5 160Q256 -66.8 449.5 160Q256 386.8 62.5 160Z"/>
+<path d="M72.0 160Q256 -54.4 440.0 160Q256 374.4 72.0 160Z"/>
+<path d="M81.5 160Q256 -42.0 430.5 160Q256 362.0 81.5 160Z"/>
+<path d="M91.0 160Q256 -29.6 421.0 160Q256 349.6 91.0 160Z"/>
+<path d="M100.5 160Q256 -17.2 411.5 160Q256 337.2 100.5 160Z"/>
+<path d="M110.0 160Q256 -4.8 402.0 160Q256 324.8 110.0 160Z"/>
+<path d="M119.5 160Q256 7.6 392.5 160Q256 312.4 119.5 160Z"/>
+<path d="M129.0 160Q256 20.0 383.0 160Q256 300.0 129.0 160Z"/>
+<path d="M138.5 160Q256 32.4 373.5 160Q256 287.6 138.5 160Z"/>
+<path d="M148.0 160Q256 44.8 364.0 160Q256 275.2 148.0 160Z"/>
+<path d="M157.5 160Q256 57.2 354.5 160Q256 262.8 157.5 160Z"/>
+<path d="M167.0 160Q256 69.6 345.0 160Q256 250.4 167.0 160Z"/>
+<path d="M176.5 160Q256 82.0 335.5 160Q256 238.0 176.5 160Z"/>
+<path d="M186.0 160Q256 94.4 326.0 160Q256 225.6 186.0 160Z"/>
+<path d="M195.5 160Q256 106.8 316.5 160Q256 213.2 195.5 160Z"/>
+<path d="M205.0 160Q256 119.2 307.0 160Q256 200.8 205.0 160Z"/>
+<path d="M214.5 160Q256 131.6 297.5 160Q256 188.4 214.5 160Z"/>
+</g>
+<g class="e-b">
+<circle cx="256" cy="160" r="92.0"/>
+<circle cx="256" cy="160" r="85.4"/>
+<circle cx="256" cy="160" r="78.8"/>
+<circle cx="256" cy="160" r="72.2"/>
+<circle cx="256" cy="160" r="65.6"/>
+<circle cx="256" cy="160" r="59.0"/>
+<circle cx="256" cy="160" r="52.4"/>
+<circle cx="256" cy="160" r="45.8"/>
+<circle cx="256" cy="160" r="39.2"/>
+<circle cx="256" cy="160" r="32.6"/>
+<circle cx="256" cy="160" r="26.0"/>
+<circle cx="256" cy="160" r="19.4"/>
+<circle cx="256" cy="160" r="12.8"/>
+</g>
+</svg>
+  </div>
+  <div class="folio between"><h2>Run it locally</h2><span class="eyebrow interactive folio-step">Step 01 of 03</span></div>
+  <nav class="chapters interactive" aria-label="Getting started"><a href="#guide/start"><i>01</i>Get Testis</a><a href="#guide/demo"><i>02</i>Run the demo</a><a href="#guide/reproduce"><i>03</i>Run a reproduction</a></nav>
+  <div class="chapters-body"><article data-chapter="start"><p>Use Git and Go 1.26 or newer. One checkout builds all three commands.</p><div class="commands"><pre><code>git clone https://github.com/WillBeebe/testis.git
+cd testis
+go build -o ./bin/ ./cmd/testis ./cmd/tessera ./cmd/forma</code></pre><button class="small interactive" type="button" data-copy>Copy commands</button></div><a class="more interactive" href="#guide/demo">Run the demo →</a></article><article data-chapter="demo"><p>The demo generates two temporary identities on this machine and compares the results of a small deterministic calculation.</p><div class="commands"><pre><code>go run ./cmd/testis demo</code></pre><button class="small interactive" type="button" data-copy>Copy commands</button></div><a class="more interactive" href="#guide/reproduce">Run a reproduction →</a></article><article data-chapter="reproduce"><p>Define this helper on both sides and set <code>PIN</code> to your independently retained pair fingerprint. The owner issues the request, builds and signs the result. <a href="https://github.com/WillBeebe/testis#run-a-reproduction" target="_blank" rel="noopener">Read the operator guide ↗</a></p><div class="commands"><pre><code>check() {
+  local op=&quot;$1&quot;
+  shift
+  ./testis &quot;$op&quot; --pair pair.json --pair-sha256 &quot;$PIN&quot; \
+    --source main.go --recipe recipe.json --request request.json &quot;$@&quot;
+}
+check request --key owner/private.json
+forma build --source main.go --recipe recipe.json --out original
+check respond --role owner --key owner/private.json --artifact original --reply owner.json</code></pre><button class="small interactive" type="button" data-copy>Copy commands</button></div><a class="more" href="#inspector/owner">Inspect the challenge →</a></article></div>
+  <div class="foot between"><span>Go 1.26+ · works offline</span><a href="https://github.com/WillBeebe/testis" target="_blank" rel="noopener">Read the README ↗</a></div>
+  <div class="notes"><details><summary>What does the witness run?</summary><p>The witness checks the request before deciding whether to build, then signs its own reply.</p><div class="commands"><pre><code>check inspect
+forma build --source main.go --recipe recipe.json --out replica
+check respond --role witness --key witness/private.json --artifact replica --reply witness.json</code></pre><button class="small interactive" type="button" data-copy>Copy</button></div></details><details><summary>How do I compare the two results?</summary><p>Verify the witness reply, then compare both replies and both files.</p><div class="commands"><pre><code>check verify --role witness --reply witness.json
+check compare --owner-reply owner.json --witness-reply witness.json \
+  --owner-file original --witness-file replica</code></pre><button class="small interactive" type="button" data-copy>Copy</button></div></details></div>
+</section>
+</main>
+<footer class="between"><nav class="network" aria-label="Resources"><a href="https://catena.fyi/" target="_blank" rel="noopener">Catena ↗</a><a href="https://nexum.fyi/" target="_blank" rel="noopener">Nexum ↗</a><a href="https://comlink.fyi/" target="_blank" rel="noopener">Comlink ↗</a><a href="https://nectere.fyi/" target="_blank" rel="noopener">Nectere ↗</a><a href="https://github.com/WillBeebe/testis" target="_blank" rel="noopener">GitHub ↗</a><a href="./agents.md">agents.md</a></nav><span>Experimental · works offline</span></footer>
+</div>
+</div>
+</body>
+</html>

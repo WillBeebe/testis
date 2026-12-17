@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f8f9fc" media="(prefers-color-scheme: light)">
+<title>Tessera — Pin who owns the work and who witnesses it</title>
+<meta name="description" content="Record which public identity belongs to the owner and which to the independent witness, and verify the same pairing before comparing any work.">
+<link rel="canonical" href="https://catena.fyi/testis/tessera/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://catena.fyi/testis/tessera/">
+<meta property="og:title" content="Tessera — Pin who owns the work and who witnesses it">
+<meta property="og:description" content="Record which public identity belongs to the owner and which to the independent witness, and verify the same pairing before comparing any work.">
+<meta property="og:image" content="https://catena.fyi/testis/tessera/favicon.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="icon" type="image/png" href="./favicon.png" sizes="128x128">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body>
+<div class="site" data-page="lead" data-name="Tessera" data-default="pair" style="--accent-l:#0b7366;--accent-d:#63e0cf;--second-l:#2b5fc2;--second-d:#80afff">
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="wrap top">
+<a class="brand" href="#pairing" aria-label="Tessera home">
+<svg aria-hidden="true" width="34" height="34" viewBox="0 0 36 36" fill="none" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"><rect class="mk-a" x="4.5" y="4.5" width="15" height="15" rx="2"/><rect class="mk-b" x="16.5" y="16.5" width="15" height="15" rx="2"/></svg>tessera</a>
+<nav class="primary" aria-label="Tessera">
+  <a href="#pairing">Pairing</a><a href="#inspector">Inspector</a><a href="#guide">Guide</a>
+</nav>
+<nav class="network" aria-label="Ecosystem"><a href="../">Testis</a><a href="https://catena.fyi/" target="_blank" rel="noopener">Catena ↗</a><a href="https://nexum.fyi/" target="_blank" rel="noopener">Nexum ↗</a><a href="https://comlink.fyi/" target="_blank" rel="noopener">Comlink ↗</a><a href="https://nectere.fyi/" target="_blank" rel="noopener">Nectere ↗</a><a href="https://github.com/WillBeebe/testis/tree/main/tessera" target="_blank" rel="noopener">GitHub ↗</a></nav>
+<a class="action" data-brief href="./agents.md"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M4 13H3a1 1 0 0 1-1-1V4a2 2 0 0 1 2-2h8a1 1 0 0 1 1 1v1"/></svg>Copy setup brief</a>
+</div></header>
+<div class="wrap shell">
+<div role="status" class="copy-status"></div>
+<textarea id="agent-instructions" class="brief-field" hidden readonly aria-label="Setup brief"># Try Tessera locally
+
+Record which public identity belongs to the owner and which to the independent witness, and verify the same pairing before comparing any work.
+
+- Source: https://github.com/WillBeebe/testis/tree/main/tessera
+- Collection: https://catena.fyi (Catena, infrastructure for verifiable multi-agent cooperation)
+
+## Get Tessera
+
+Tessera ships inside Testis. Use Git and Go 1.26 or newer, and run the examples from the `tessera` directory.
+
+```sh
+git clone https://github.com/WillBeebe/testis.git
+cd testis/tessera
+```
+
+## Run the demo
+
+The demo generates two identities, changes the witness and verifies that the old pair fails under the new fingerprint.
+
+```sh
+go run ../cmd/tessera demo
+```
+
+## Pair two operators
+
+This local rehearsal uses one computer and needs `jq`. For an independent check, each operator runs only its own key generation on its own host.
+
+```sh
+set -eu
+work=$(mktemp -d)
+go build -o "$work/tessera" ../cmd/tessera
+"$work/tessera" keygen --dir "$work/owner" --label owner &gt; "$work/owner-report.json"
+"$work/tessera" keygen --dir "$work/witness" --label witness &gt; "$work/witness-report.json"
+owner_id=$(jq -er .result.public_id "$work/owner-report.json")
+witness_id=$(jq -er .result.public_id "$work/witness-report.json")
+"$work/tessera" pair \
+  --owner "$work/owner/public.json" --owner-id "$owner_id" \
+  --witness "$work/witness/public.json" --witness-id "$witness_id" \
+  --out "$work/pair.json" &gt; "$work/pair-report.json"
+```
+
+## Limits
+
+Exchange only public files and confirm each full public ID over a channel you already trust. Never distribute private.json.
+</textarea>
+<noscript><p>Read the walkthrough below or <a href="./agents.md">open the setup brief</a>. The interactive checks need JavaScript.</p></noscript>
+<main id="main" tabindex="-1">
+<section class="view" id="pairing" aria-label="Pairing">
+  <div class="eyebrow lead">Ships inside Testis &nbsp; / &nbsp; tessera/pair/v1</div>
+  <h1 tabindex="-1">Pin who owns the work and who witnesses it.</h1>
+  <p class="deck">Tessera records which public identity belongs to the owner and which belongs to the independent witness. Both operators can compute the same fingerprint and check it before any work is compared.</p>
+  <div class="panel">
+    <div class="bar between">
+      <span><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><path d="M5 6v8m2 0h3q5 0 5-5V6"/><circle cx="5" cy="4" r="2"/><circle cx="15" cy="4" r="2"/><circle cx="5" cy="16" r="2"/></svg>Pair two operators</span>
+      <span class="sub">tessera <span class="path">/ pair</span></span>
+    </div>
+    <div class="map" data-active="pair">
+      <svg class="lines" viewBox="0 0 1000 320" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true">
+<g class="branch c-accent" data-branch="owner">
+<path d="M 0 160 C 156 120 185 98 378 58 M 622 58 C 815 18 844 200 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 124 185 94 378 58 M 622 58 C 815 22 844 196 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 128 185 90 378 58 M 622 58 C 815 26 844 192 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 132 185 86 378 58 M 622 58 C 815 30 844 188 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 136 185 82 378 58 M 622 58 C 815 34 844 184 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 140 185 78 378 58 M 622 58 C 815 38 844 180 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 144 185 74 378 58 M 622 58 C 815 42 844 176 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 148 185 70 378 58 M 622 58 C 815 46 844 172 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 152 185 66 378 58 M 622 58 C 815 50 844 168 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 156 185 62 378 58 M 622 58 C 815 54 844 164 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 160 185 58 378 58 M 622 58 C 815 58 844 160 1000 160" stroke-opacity=".82"/>
+<path d="M 0 160 C 156 164 185 54 378 58 M 622 58 C 815 62 844 156 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 168 185 50 378 58 M 622 58 C 815 66 844 152 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 172 185 46 378 58 M 622 58 C 815 70 844 148 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 176 185 42 378 58 M 622 58 C 815 74 844 144 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 180 185 38 378 58 M 622 58 C 815 78 844 140 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 184 185 34 378 58 M 622 58 C 815 82 844 136 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 188 185 30 378 58 M 622 58 C 815 86 844 132 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 192 185 26 378 58 M 622 58 C 815 90 844 128 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 196 185 22 378 58 M 622 58 C 815 94 844 124 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 200 185 18 378 58 M 622 58 C 815 98 844 120 1000 160" stroke-opacity=".28"/>
+</g>
+<g class="branch c-mint" data-branch="witness">
+<path d="M 0 160 C 156 120 185 200 378 160 M 622 160 C 815 120 844 200 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 124 185 196 378 160 M 622 160 C 815 124 844 196 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 128 185 192 378 160 M 622 160 C 815 128 844 192 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 132 185 188 378 160 M 622 160 C 815 132 844 188 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 136 185 184 378 160 M 622 160 C 815 136 844 184 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 140 185 180 378 160 M 622 160 C 815 140 844 180 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 144 185 176 378 160 M 622 160 C 815 144 844 176 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 148 185 172 378 160 M 622 160 C 815 148 844 172 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 152 185 168 378 160 M 622 160 C 815 152 844 168 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 156 185 164 378 160 M 622 160 C 815 156 844 164 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 160 185 160 378 160 M 622 160 C 815 160 844 160 1000 160" stroke-opacity=".82"/>
+<path d="M 0 160 C 156 164 185 156 378 160 M 622 160 C 815 164 844 156 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 168 185 152 378 160 M 622 160 C 815 168 844 152 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 172 185 148 378 160 M 622 160 C 815 172 844 148 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 176 185 144 378 160 M 622 160 C 815 176 844 144 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 180 185 140 378 160 M 622 160 C 815 180 844 140 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 184 185 136 378 160 M 622 160 C 815 184 844 136 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 188 185 132 378 160 M 622 160 C 815 188 844 132 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 192 185 128 378 160 M 622 160 C 815 192 844 128 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 196 185 124 378 160 M 622 160 C 815 196 844 124 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 200 185 120 378 160 M 622 160 C 815 200 844 120 1000 160" stroke-opacity=".28"/>
+</g>
+<g class="branch c-second" data-branch="fingerprint">
+<path d="M 0 160 C 156 120 185 302 378 262 M 622 262 C 815 222 844 200 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 124 185 298 378 262 M 622 262 C 815 226 844 196 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 128 185 294 378 262 M 622 262 C 815 230 844 192 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 132 185 290 378 262 M 622 262 C 815 234 844 188 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 136 185 286 378 262 M 622 262 C 815 238 844 184 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 140 185 282 378 262 M 622 262 C 815 242 844 180 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 144 185 278 378 262 M 622 262 C 815 246 844 176 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 148 185 274 378 262 M 622 262 C 815 250 844 172 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 152 185 270 378 262 M 622 262 C 815 254 844 168 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 156 185 266 378 262 M 622 262 C 815 258 844 164 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 160 185 262 378 262 M 622 262 C 815 262 844 160 1000 160" stroke-opacity=".82"/>
+<path d="M 0 160 C 156 164 185 258 378 262 M 622 262 C 815 266 844 156 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 168 185 254 378 262 M 622 262 C 815 270 844 152 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 172 185 250 378 262 M 622 262 C 815 274 844 148 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 176 185 246 378 262 M 622 262 C 815 278 844 144 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 180 185 242 378 262 M 622 262 C 815 282 844 140 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 184 185 238 378 262 M 622 262 C 815 286 844 136 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 188 185 234 378 262 M 622 262 C 815 290 844 132 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 192 185 230 378 262 M 622 262 C 815 294 844 128 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 196 185 226 378 262 M 622 262 C 815 298 844 124 1000 160" stroke-opacity=".28"/>
+<path d="M 0 160 C 156 200 185 222 378 262 M 622 262 C 815 302 844 120 1000 160" stroke-opacity=".28"/>
+</g>
+</svg>
+      <a href="#pairing/ids" class="hub start t-accent" data-node="ids">
+        <span class="emblem"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="16" r="6"/><path d="M16 16h13M24 16v5M28.5 16v3.5"/></svg></span>
+        <span class="name">Two identities<small>Public files only</small></span></a>
+      <div class="checks"><a href="#pairing/owner" data-node="owner" class="t-ok"><svg class="badge" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Owner<small>Pinned</small></span></a><a href="#pairing/witness" data-node="witness" class="t-ok"><svg class="badge" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Witness<small>Pinned</small></span></a><a href="#pairing/fingerprint" data-node="fingerprint" class="t-ok"><svg class="badge" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Fingerprint<small>SHA-256</small></span></a></div>
+      <a href="#pairing/pair" class="hub end t-ok" data-node="pair">
+        <span class="emblem"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="14" height="14" rx="1.5"/><rect x="14" y="14" width="14" height="14" rx="1.5"/></svg></span>
+        <span class="name">pair.json<small>Verified</small></span></a>
+    </div>
+    <div class="outcome between"><div role="status"><p data-caption="ids"><strong>Each operator makes its own keys.</strong> Exchange only the public files. Confirm each full public ID over a channel you already trust.</p><p data-caption="owner"><strong>One identity is the owner.</strong> The pairing names the owner’s public identity and its confirmed public ID.</p><p data-caption="witness"><strong>A different identity is the witness.</strong> The witness is pinned the same way. Each role gets its own distinct public identity.</p><p data-caption="fingerprint"><strong>Both sides compute the same fingerprint.</strong> The fingerprint is the SHA-256 of the compact pairing JSON followed by one line feed.</p><p data-caption="pair" class="is-default"><strong>Verify against the value you kept.</strong> Retain the agreed fingerprint independently of the file, and verify against it before every use.</p></div>
+      <a class="more inspect-link" href="#inspector/pair">Inspect evidence →</a>
+    </div>
+  </div>
+  <div class="foot between"><a href="https://github.com/WillBeebe/testis/tree/main/tessera" target="_blank" rel="noopener">View Tessera in Testis ↗</a><a href="#guide">Run it locally →</a></div>
+  <div class="features"><div><h3>Two roles, two identities</h3><p>An owner and an independent witness are pinned to distinct public identities before any result is compared.</p></div><div><h3>A fingerprint you keep yourself</h3><p>Both operators compute the same SHA-256 fingerprint and retain it separately from the file.</p></div><div><h3>Rotation without a server</h3><p>Tessera has no network, automatic revocation, key recovery or central database. Replacing a witness is an explicit, local step.</p></div></div>
+</section>
+
+<section class="view" id="inspector" aria-label="Inspector">
+  <h1 tabindex="-1">Inspect the pairing.</h1>
+  <p class="deck">See what each operator contributes and what the fingerprint covers. Change a byte in the schema to see the digest move.</p>
+  <div class="panel">
+    <div class="bar between"><span class="eyebrow">Pair two operators</span><span class="sub">Example records · local rehearsal</span></div>
+    <div class="split">
+      <nav class="timeline interactive" aria-label="Evidence records"><a href="#inspector/ids" data-step="ids"><i></i><span>Two identities<small>Public files only</small></span></a><a href="#inspector/owner" data-step="owner"><i></i><span>Owner<small>Pinned</small></span></a><a href="#inspector/witness" data-step="witness"><i></i><span>Witness<small>Pinned</small></span></a><a href="#inspector/fingerprint" data-step="fingerprint"><i></i><span>Fingerprint<small>SHA-256</small></span></a><a href="#inspector/pair" data-step="pair"><i></i><span>pair.json<small>Verified</small></span></a></nav>
+      <div class="reading">
+        <div aria-live="polite">
+        <article data-record="ids" class="t-accent">
+          <div class="between"><span class="eyebrow">Record 01 / 05</span>
+            <span class="status">Public files only</span></div>
+          <h2>Each operator makes its own keys</h2><p>Each operator runs key generation on its own trusted host. A label or ID printed inside a file received from a stranger proves no identity. Never distribute <code>private.json</code>.</p>
+          <dl><dt>Command</dt><dd>tessera keygen</dd><dt>Private key file</dt><dd>Mode 0600 · never shared</dd></dl>
+          
+        </article>
+        <article data-record="owner" class="t-ok">
+          <div class="between"><span class="eyebrow">Record 02 / 05</span>
+            <span class="status">Pinned</span></div>
+          <h2>One identity is the owner</h2><p>The command takes the owner’s public file together with the full public ID you confirmed separately, over a channel you already trust.</p>
+          <dl><dt>Command</dt><dd>tessera pair --owner … --owner-id …</dd><dt>Encoding</dt><dd>nex.Public JSON</dd></dl>
+          
+        </article>
+        <article data-record="witness" class="t-ok">
+          <div class="between"><span class="eyebrow">Record 03 / 05</span>
+            <span class="status">Pinned</span></div>
+          <h2>A different identity is the witness</h2><p>The pairing file contains only the schema, the owner and the witness, in that order. Existing keys and pair files are never overwritten.</p>
+          <dl><dt>Command</dt><dd>tessera pair --witness … --witness-id …</dd><dt>File contents</dt><dd>schema · owner · witness</dd></dl>
+          
+        </article>
+        <article data-record="fingerprint" class="t-ok">
+          <div class="between"><span class="eyebrow">Record 04 / 05</span>
+            <span class="status">SHA-256</span></div>
+          <h2>Both sides compute the same fingerprint</h2><p>Each operator can produce the same pair locally and compare fingerprints. Reformatting the file changes the fingerprint, so keep the exact bytes.</p>
+          <dl><dt>Report field</dt><dd>result.pair_sha256</dd><dt>Schema</dt><dd>tessera/pair/v1</dd></dl>
+          
+          <div class="artifact" data-size="15" data-digest="65ee303f2d2d89d7f426b2dc98a64a4d875e16020fefb28ca4b7a11097c53334">
+            <label for="bytes-tessera-fingerprint">Output · schema</label>
+            <textarea id="bytes-tessera-fingerprint" rows="1" spellcheck="false" maxlength="2048">tessera/pair/v1</textarea>
+            <div class="hash">SHA-256 · 15 bytes <code>65ee303f2d2d89d7f426b2dc98a64a4d875e16020fefb28ca4b7a11097c53334</code></div>
+            <div class="check actions interactive">
+              <button class="small" type="button" data-check>Check bytes</button>
+              <button class="plain" type="button" data-reset>Reset</button>
+              <span role="status"></span>
+            </div>
+          </div>
+        </article>
+        <article data-record="pair" class="t-ok">
+          <div class="between"><span class="eyebrow">Record 05 / 05</span>
+            <span class="status">Verified</span></div>
+          <h2>Verify against the value you kept</h2><p>When a witness changes machines, rotation needs both the old pair fingerprint and the new identity pin. Replace the retained fingerprint on every verifier explicitly. An operator still using the old pin will continue to accept the old record.</p>
+          <dl><dt>Command</dt><dd>tessera verify --pair-sha256</dd><dt>Rotation</dt><dd>Explicit on every verifier</dd></dl>
+          
+        </article></div>
+        <p class="hint byte-help">Your browser checks the size and SHA-256 digest of the example bytes locally. Run the CLI to pair and verify real identities.</p>
+        <div class="between actions interactive"><a class="see-node" href="#pairing">← View in pairing</a><a class="more next" href="#inspector/witness">Next record →</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="notes"><details><summary>What does pairing not prove?</summary><p>Two distinct identities can still belong to the same person. Pairing neither proves control of private keys nor authorizes any work. Downstream consumers must verify signed requests and results under their own policies.</p></details><details><summary>How do I replace a witness?</summary><p>Independently confirm the new public ID first. Rotation requires fresh signing and encryption keys for the selected role, and the other role stays unchanged.</p><div class="commands"><pre><code>&quot;$work/tessera&quot; rotate \
+  --pair &quot;$work/pair.json&quot; --pair-sha256 &quot;$pin&quot; --role witness \
+  --replacement &quot;$work/new/public.json&quot; --replacement-id &quot;$new_id&quot; \
+  --out &quot;$work/next.json&quot;</code></pre><button class="small interactive" type="button" data-copy>Copy</button></div></details><details><summary>Where does Tessera live now?</summary><p>Inside Testis. Build with <code>go build ./cmd/tessera</code> from the Testis checkout and import <code>github.com/WillBeebe/testis/tessera</code>. The executable name, pair fingerprints and report schema stay compatible.</p></details><details><summary>What happened in the two-host rehearsal?</summary><p>Both hosts rejected the old request after adopting a new Tessera witness identity.</p></details></div>
+</section>
+
+<section class="view" id="guide" aria-label="Guide">
+  <div class="opening">
+    <div>
+      <div class="eyebrow">Tessera &nbsp; / &nbsp; Quick start</div>
+      <h1 tabindex="-1">Your first<br><em>pair.</em></h1>
+      <p class="deck">Run the in-memory demo. Then pair an owner and a witness on one machine and verify the fingerprint.</p>
+    </div>
+    <svg viewBox="0 0 512 320" aria-hidden="true" class="engraving" fill="none" stroke="currentColor" stroke-width="1">
+<g class="e-a">
+<rect x="-98.0" y="-98.0" width="196.0" height="196.0" rx="5" transform="translate(206.0 124.0) rotate(0.0)"/>
+<rect x="-93.5" y="-93.5" width="187.0" height="187.0" rx="5" transform="translate(208.2 126.2) rotate(0.0)"/>
+<rect x="-89.0" y="-89.0" width="178.0" height="178.0" rx="5" transform="translate(210.4 128.4) rotate(0.0)"/>
+<rect x="-84.5" y="-84.5" width="169.0" height="169.0" rx="5" transform="translate(212.6 130.6) rotate(0.0)"/>
+<rect x="-80.0" y="-80.0" width="160.0" height="160.0" rx="5" transform="translate(214.8 132.8) rotate(0.0)"/>
+<rect x="-75.5" y="-75.5" width="151.0" height="151.0" rx="5" transform="translate(217.0 135.0) rotate(0.0)"/>
+<rect x="-71.0" y="-71.0" width="142.0" height="142.0" rx="5" transform="translate(219.2 137.2) rotate(0.0)"/>
+<rect x="-66.5" y="-66.5" width="133.0" height="133.0" rx="5" transform="translate(221.4 139.4) rotate(0.0)"/>
+<rect x="-62.0" y="-62.0" width="124.0" height="124.0" rx="5" transform="translate(223.6 141.6) rotate(0.0)"/>
+<rect x="-57.5" y="-57.5" width="115.0" height="115.0" rx="5" transform="translate(225.8 143.8) rotate(0.0)"/>
+<rect x="-53.0" y="-53.0" width="106.0" height="106.0" rx="5" transform="translate(228.0 146.0) rotate(0.0)"/>
+<rect x="-48.5" y="-48.5" width="97.0" height="97.0" rx="5" transform="translate(230.2 148.2) rotate(0.0)"/>
+<rect x="-44.0" y="-44.0" width="88.0" height="88.0" rx="5" transform="translate(232.4 150.4) rotate(0.0)"/>
+<rect x="-39.5" y="-39.5" width="79.0" height="79.0" rx="5" transform="translate(234.6 152.6) rotate(0.0)"/>
+<rect x="-35.0" y="-35.0" width="70.0" height="70.0" rx="5" transform="translate(236.8 154.8) rotate(0.0)"/>
+<rect x="-30.5" y="-30.5" width="61.0" height="61.0" rx="5" transform="translate(239.0 157.0) rotate(0.0)"/>
+<rect x="-26.0" y="-26.0" width="52.0" height="52.0" rx="5" transform="translate(241.2 159.2) rotate(0.0)"/>
+<rect x="-21.5" y="-21.5" width="43.0" height="43.0" rx="5" transform="translate(243.4 161.4) rotate(0.0)"/>
+<rect x="-17.0" y="-17.0" width="34.0" height="34.0" rx="5" transform="translate(245.6 163.6) rotate(0.0)"/>
+</g>
+<g class="e-b">
+<rect x="-98.0" y="-98.0" width="196.0" height="196.0" rx="5" transform="translate(306.0 196.0) rotate(0.0)"/>
+<rect x="-93.5" y="-93.5" width="187.0" height="187.0" rx="5" transform="translate(303.8 193.8) rotate(0.0)"/>
+<rect x="-89.0" y="-89.0" width="178.0" height="178.0" rx="5" transform="translate(301.6 191.6) rotate(0.0)"/>
+<rect x="-84.5" y="-84.5" width="169.0" height="169.0" rx="5" transform="translate(299.4 189.4) rotate(0.0)"/>
+<rect x="-80.0" y="-80.0" width="160.0" height="160.0" rx="5" transform="translate(297.2 187.2) rotate(0.0)"/>
+<rect x="-75.5" y="-75.5" width="151.0" height="151.0" rx="5" transform="translate(295.0 185.0) rotate(0.0)"/>
+<rect x="-71.0" y="-71.0" width="142.0" height="142.0" rx="5" transform="translate(292.8 182.8) rotate(0.0)"/>
+<rect x="-66.5" y="-66.5" width="133.0" height="133.0" rx="5" transform="translate(290.6 180.6) rotate(0.0)"/>
+<rect x="-62.0" y="-62.0" width="124.0" height="124.0" rx="5" transform="translate(288.4 178.4) rotate(0.0)"/>
+<rect x="-57.5" y="-57.5" width="115.0" height="115.0" rx="5" transform="translate(286.2 176.2) rotate(0.0)"/>
+<rect x="-53.0" y="-53.0" width="106.0" height="106.0" rx="5" transform="translate(284.0 174.0) rotate(0.0)"/>
+<rect x="-48.5" y="-48.5" width="97.0" height="97.0" rx="5" transform="translate(281.8 171.8) rotate(0.0)"/>
+<rect x="-44.0" y="-44.0" width="88.0" height="88.0" rx="5" transform="translate(279.6 169.6) rotate(0.0)"/>
+<rect x="-39.5" y="-39.5" width="79.0" height="79.0" rx="5" transform="translate(277.4 167.4) rotate(0.0)"/>
+<rect x="-35.0" y="-35.0" width="70.0" height="70.0" rx="5" transform="translate(275.2 165.2) rotate(0.0)"/>
+<rect x="-30.5" y="-30.5" width="61.0" height="61.0" rx="5" transform="translate(273.0 163.0) rotate(0.0)"/>
+<rect x="-26.0" y="-26.0" width="52.0" height="52.0" rx="5" transform="translate(270.8 160.8) rotate(0.0)"/>
+<rect x="-21.5" y="-21.5" width="43.0" height="43.0" rx="5" transform="translate(268.6 158.6) rotate(0.0)"/>
+<rect x="-17.0" y="-17.0" width="34.0" height="34.0" rx="5" transform="translate(266.4 156.4) rotate(0.0)"/>
+</g>
+</svg>
+  </div>
+  <div class="folio between"><h2>Run it locally</h2><span class="eyebrow interactive folio-step">Step 01 of 03</span></div>
+  <nav class="chapters interactive" aria-label="Getting started"><a href="#guide/start"><i>01</i>Get Tessera</a><a href="#guide/demo"><i>02</i>Run the demo</a><a href="#guide/pair"><i>03</i>Pair two operators</a></nav>
+  <div class="chapters-body"><article data-chapter="start"><p>Tessera ships inside Testis. Use Git and Go 1.26 or newer, and run the examples from the <code>tessera</code> directory.</p><div class="commands"><pre><code>git clone https://github.com/WillBeebe/testis.git
+cd testis/tessera</code></pre><button class="small interactive" type="button" data-copy>Copy commands</button></div><a class="more interactive" href="#guide/demo">Run the demo →</a></article><article data-chapter="demo"><p>The demo generates two identities, changes the witness and verifies that the old pair fails under the new fingerprint.</p><div class="commands"><pre><code>go run ../cmd/tessera demo</code></pre><button class="small interactive" type="button" data-copy>Copy commands</button></div><a class="more interactive" href="#guide/pair">Pair two operators →</a></article><article data-chapter="pair"><p>This local rehearsal uses one computer and needs <code>jq</code>. For an independent check, each operator runs only its own key generation on its own host.</p><div class="commands"><pre><code>set -eu
+work=$(mktemp -d)
+go build -o &quot;$work/tessera&quot; ../cmd/tessera
+&quot;$work/tessera&quot; keygen --dir &quot;$work/owner&quot; --label owner &gt; &quot;$work/owner-report.json&quot;
+&quot;$work/tessera&quot; keygen --dir &quot;$work/witness&quot; --label witness &gt; &quot;$work/witness-report.json&quot;
+owner_id=$(jq -er .result.public_id &quot;$work/owner-report.json&quot;)
+witness_id=$(jq -er .result.public_id &quot;$work/witness-report.json&quot;)
+&quot;$work/tessera&quot; pair \
+  --owner &quot;$work/owner/public.json&quot; --owner-id &quot;$owner_id&quot; \
+  --witness &quot;$work/witness/public.json&quot; --witness-id &quot;$witness_id&quot; \
+  --out &quot;$work/pair.json&quot; &gt; &quot;$work/pair-report.json&quot;</code></pre><button class="small interactive" type="button" data-copy>Copy commands</button></div><a class="more" href="#inspector/owner">Inspect the pairing →</a></article></div>
+  <div class="foot between"><span>Go 1.26+ · ships inside Testis</span><a href="https://github.com/WillBeebe/testis/tree/main/tessera" target="_blank" rel="noopener">Read the README ↗</a></div>
+  <div class="notes"><details><summary>How do I verify a pair?</summary><p>Read the fingerprint from the pairing report and verify the file against it.</p><div class="commands"><pre><code>pin=$(jq -er .result.pair_sha256 &quot;$work/pair-report.json&quot;)
+&quot;$work/tessera&quot; verify --pair &quot;$work/pair.json&quot; --pair-sha256 &quot;$pin&quot;</code></pre><button class="small interactive" type="button" data-copy>Copy</button></div></details><details><summary>What does each command print?</summary><p>Each successful operation writes one <code>agent-report/v1</code> object on standard output. A failure writes an error on standard error and exits non-zero.</p></details></div>
+</section>
+</main>
+<footer class="between"><nav class="network" aria-label="Resources"><a href="../">Testis</a><a href="https://catena.fyi/" target="_blank" rel="noopener">Catena ↗</a><a href="https://nexum.fyi/" target="_blank" rel="noopener">Nexum ↗</a><a href="https://comlink.fyi/" target="_blank" rel="noopener">Comlink ↗</a><a href="https://nectere.fyi/" target="_blank" rel="noopener">Nectere ↗</a><a href="https://github.com/WillBeebe/testis/tree/main/tessera" target="_blank" rel="noopener">GitHub ↗</a><a href="./agents.md">agents.md</a></nav><span>Experimental · ships inside Testis</span></footer>
+</div>
+</div>
+</body>
+</html>

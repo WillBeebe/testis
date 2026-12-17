@@ -1,4 +1,23 @@
-# Testis
+<p align="center">
+  <img src="site/logo.svg" width="72" height="72" alt="Testis" />
+</p>
+
+<h1 align="center">Testis</h1>
+
+<p align="center">
+  <strong>Ask a witness to reproduce it.</strong><br />
+  An owner asks one specific witness to reproduce a result. Both sign their own outputs for the same request, and Testis compares them.
+</p>
+
+<p align="center">
+  <a href="site/agents.md">Agent Brief</a> ·
+  <a href="#try-it">Try It</a> ·
+  <a href="#run-a-reproduction">Run a Reproduction</a> ·
+  <a href="tessera/">Tessera</a> ·
+  <a href="forma/">Forma</a> ·
+  <a href="#limits">Limits</a> ·
+  <a href="https://catena.fyi">Catena</a>
+</p>
 
 An owner asks a specific witness to reproduce a result. Both sign their own outputs for the same request. Testis checks the replies against the owner's chosen source, recipe and keys, then compares both files with [Speculum](https://github.com/WillBeebe/speculum).
 
@@ -79,3 +98,7 @@ Each command prints one `agent-report/v1` object to stdout. Errors also produce 
 - The reply binds the request ID, role and artifact in a signed Speculum attestation. Testis rejects replies from other requests. Store accepted request IDs and conflicting responses yourself. Testis has no persistent duplicate registry.
 - Files prove what each signer presented. Two keys can belong to one person. An operator could sign an output they did not build. Establish independence, review the build environment and retain both original replies outside Testis.
 - Request, recipe, signatures and artifacts are ordinary files. Keep sensitive information local and never transmit a private key. Testis runs no build commands and grants no execution authority.
+
+## Website
+
+The static site for Testis, with pages for Tessera and Forma, lives in [site/](site/) and has no dependencies. Check it with `python3 site/build.py --check`, or run `python3 site/build.py` and serve `site/dist`. To deploy, set the Vercel root directory to `site`.

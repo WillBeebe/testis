@@ -1,5 +1,7 @@
 # Tessera
 
+[Agent Brief](../site/tessera/agents.md) · [Site Source](../site/tessera/) · [Testis](../README.md)
+
 Tessera is an offline pairing experiment for two operators who want to compare their work. It records which public identity belongs to the owner and which belongs to the independent witness. A verifier can check the exact same pairing before using it in Testis.
 
 ## Try it

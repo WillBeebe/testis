@@ -1,5 +1,7 @@
 # Forma
 
+[Agent Brief](../site/forma/agents.md) · [Site Source](../site/forma/) · [Testis](../README.md)
+
 Forma is an experiment in reproducible builds for independent operators. Each operator chooses a local Go source file. Forma checks that the source, target, Go version and build flags match a shared recipe before compiling. The recipe contains no executable instructions, machine paths or source code.
 
 ## Try it locally
