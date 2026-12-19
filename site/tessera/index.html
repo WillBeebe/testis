@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f8f9fc" media="(prefers-color-scheme: light)">
-<title>Tessera — Pin who owns the work and who witnesses it</title>
+<meta name="theme-color" content="#080b13" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f6fa" media="(prefers-color-scheme: light)">
+<title>Tessera (archived) — Pin who owns the work and who witnesses it</title>
 <meta name="description" content="Record which public identity belongs to the owner and which to the independent witness, and verify the same pairing before comparing any work.">
 <link rel="canonical" href="https://catena.fyi/testis/tessera/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://catena.fyi/testis/tessera/">
-<meta property="og:title" content="Tessera — Pin who owns the work and who witnesses it">
+<meta property="og:title" content="Tessera (archived) — Pin who owns the work and who witnesses it">
 <meta property="og:description" content="Record which public identity belongs to the owner and which to the independent witness, and verify the same pairing before comparing any work.">
-<meta property="og:image" content="https://catena.fyi/testis/tessera/favicon.png">
+<meta property="og:image" content="https://catena.fyi/favicon.png">
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="icon" type="image/png" href="./favicon.png" sizes="128x128">
@@ -23,18 +23,30 @@
 <body>
 <div class="site" data-page="lead" data-name="Tessera" data-default="pair" style="--accent-l:#0b7366;--accent-d:#63e0cf;--second-l:#2b5fc2;--second-d:#80afff">
 <a href="#main" class="skip">Skip to content</a>
+<div class="rail"><nav class="wrap network" aria-label="Ecosystem">
+  <a href="https://catena.fyi/">Catena</a>
+  <a href="https://comlink.fyi/">Comlink</a>
+  <a href="https://nexum.fyi/">Nexum</a>
+  <a href="https://fari.fyi/">Fari</a>
+  <a href="https://nectere.fyi/">Nectere</a>
+  <a class="engineering" href="https://catena.fyi/engineering.html">Engineering</a>
+  <a href="https://catena.fyi/#collection">Collection</a>
+  <a href="https://github.com/WillBeebe/testis/tree/main/tessera" target="_blank" rel="noopener">GitHub ↗</a>
+</nav></div>
 <header><div class="wrap top">
 <a class="brand" href="#pairing" aria-label="Tessera home">
 <svg aria-hidden="true" width="34" height="34" viewBox="0 0 36 36" fill="none" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"><rect class="mk-a" x="4.5" y="4.5" width="15" height="15" rx="2"/><rect class="mk-b" x="16.5" y="16.5" width="15" height="15" rx="2"/></svg>tessera</a>
 <nav class="primary" aria-label="Tessera">
   <a href="#pairing">Pairing</a><a href="#inspector">Inspector</a><a href="#guide">Guide</a>
 </nav>
-<nav class="network" aria-label="Ecosystem"><a href="../">Testis</a><a href="https://catena.fyi/" target="_blank" rel="noopener">Catena ↗</a><a href="https://nexum.fyi/" target="_blank" rel="noopener">Nexum ↗</a><a href="https://comlink.fyi/" target="_blank" rel="noopener">Comlink ↗</a><a href="https://nectere.fyi/" target="_blank" rel="noopener">Nectere ↗</a><a href="https://github.com/WillBeebe/testis/tree/main/tessera" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <a class="action" data-brief href="./agents.md"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M4 13H3a1 1 0 0 1-1-1V4a2 2 0 0 1 2-2h8a1 1 0 0 1 1 1v1"/></svg>Copy setup brief</a>
 </div></header>
 <div class="wrap shell">
+<p class="archive"><strong>Archived.</strong> For new Tessera builds, use <a href="https://github.com/WillBeebe/catena-kit/tree/main/speculum">catena-kit/speculum</a>. This guide reproduces the historical workflow.</p>
 <div role="status" class="copy-status"></div>
 <textarea id="agent-instructions" class="brief-field" hidden readonly aria-label="Setup brief"># Try Tessera locally
+
+Archived. For new Tessera builds, use https://github.com/WillBeebe/catena-kit/tree/main/speculum. These steps reproduce the historical workflow.
 
 Record which public identity belongs to the owner and which to the independent witness, and verify the same pairing before comparing any work.
 
@@ -43,7 +55,7 @@ Record which public identity belongs to the owner and which to the independent w
 
 ## Get Tessera
 
-Tessera ships inside Testis. Use Git and Go 1.26 or newer, and run the examples from the `tessera` directory.
+These examples use the historical Testis checkout. Use Git and Go 1.26 or newer, and run the examples from the `tessera` directory.
 
 ```sh
 git clone https://github.com/WillBeebe/testis.git
@@ -83,7 +95,7 @@ Exchange only public files and confirm each full public ID over a channel you al
 <noscript><p>Read the walkthrough below or <a href="./agents.md">open the setup brief</a>. The interactive checks need JavaScript.</p></noscript>
 <main id="main" tabindex="-1">
 <section class="view" id="pairing" aria-label="Pairing">
-  <div class="eyebrow lead">Ships inside Testis &nbsp; / &nbsp; tessera/pair/v1</div>
+  <div class="eyebrow lead">Archived &nbsp; / &nbsp; tessera/pair/v1</div>
   <h1 tabindex="-1">Pin who owns the work and who witnesses it.</h1>
   <p class="deck">Tessera records which public identity belongs to the owner and which belongs to the independent witness. Both operators can compute the same fingerprint and check it before any work is compared.</p>
   <div class="panel">
@@ -175,7 +187,7 @@ Exchange only public files and confirm each full public ID over a channel you al
       <a class="more inspect-link" href="#inspector/pair">Inspect evidence →</a>
     </div>
   </div>
-  <div class="foot between"><a href="https://github.com/WillBeebe/testis/tree/main/tessera" target="_blank" rel="noopener">View Tessera in Testis ↗</a><a href="#guide">Run it locally →</a></div>
+  <div class="foot between"><a href="https://github.com/WillBeebe/testis/tree/main/tessera" target="_blank" rel="noopener">View historical Tessera source ↗</a><a href="#guide">Run it locally →</a></div>
   <div class="features"><div><h3>Two roles, two identities</h3><p>An owner and an independent witness are pinned to distinct public identities before any result is compared.</p></div><div><h3>A fingerprint you keep yourself</h3><p>Both operators compute the same SHA-256 fingerprint and retain it separately from the file.</p></div><div><h3>Rotation without a server</h3><p>Tessera has no network, automatic revocation, key recovery or central database. Replacing a witness is an explicit, local step.</p></div></div>
 </section>
 
@@ -241,7 +253,7 @@ Exchange only public files and confirm each full public ID over a channel you al
   <div class="notes"><details><summary>What does pairing not prove?</summary><p>Two distinct identities can still belong to the same person. Pairing neither proves control of private keys nor authorizes any work. Downstream consumers must verify signed requests and results under their own policies.</p></details><details><summary>How do I replace a witness?</summary><p>Independently confirm the new public ID first. Rotation requires fresh signing and encryption keys for the selected role, and the other role stays unchanged.</p><div class="commands"><pre><code>&quot;$work/tessera&quot; rotate \
   --pair &quot;$work/pair.json&quot; --pair-sha256 &quot;$pin&quot; --role witness \
   --replacement &quot;$work/new/public.json&quot; --replacement-id &quot;$new_id&quot; \
-  --out &quot;$work/next.json&quot;</code></pre><button class="small interactive" type="button" data-copy>Copy</button></div></details><details><summary>Where does Tessera live now?</summary><p>Inside Testis. Build with <code>go build ./cmd/tessera</code> from the Testis checkout and import <code>github.com/WillBeebe/testis/tessera</code>. The executable name, pair fingerprints and report schema stay compatible.</p></details><details><summary>What happened in the two-host rehearsal?</summary><p>Both hosts rejected the old request after adopting a new Tessera witness identity.</p></details></div>
+  --out &quot;$work/next.json&quot;</code></pre><button class="small interactive" type="button" data-copy>Copy</button></div></details><details><summary>Where does Tessera live now?</summary><p>Build with <code>go build ./cmd/tessera</code> from <a href="https://github.com/WillBeebe/catena-kit/tree/main/speculum">catena-kit/speculum</a> and import <code>github.com/WillBeebe/catena-kit/speculum/tessera</code>. The executable name, pair fingerprints and report schema stay compatible.</p></details><details><summary>What happened in the two-host rehearsal?</summary><p>Both hosts rejected the old request after adopting a new Tessera witness identity.</p></details></div>
 </section>
 
 <section class="view" id="guide" aria-label="Guide">
@@ -298,7 +310,7 @@ Exchange only public files and confirm each full public ID over a channel you al
   </div>
   <div class="folio between"><h2>Run it locally</h2><span class="eyebrow interactive folio-step">Step 01 of 03</span></div>
   <nav class="chapters interactive" aria-label="Getting started"><a href="#guide/start"><i>01</i>Get Tessera</a><a href="#guide/demo"><i>02</i>Run the demo</a><a href="#guide/pair"><i>03</i>Pair two operators</a></nav>
-  <div class="chapters-body"><article data-chapter="start"><p>Tessera ships inside Testis. Use Git and Go 1.26 or newer, and run the examples from the <code>tessera</code> directory.</p><div class="commands"><pre><code>git clone https://github.com/WillBeebe/testis.git
+  <div class="chapters-body"><article data-chapter="start"><p>Tessera historical Testis checkout. Use Git and Go 1.26 or newer, and run the examples from the <code>tessera</code> directory.</p><div class="commands"><pre><code>git clone https://github.com/WillBeebe/testis.git
 cd testis/tessera</code></pre><button class="small interactive" type="button" data-copy>Copy commands</button></div><a class="more interactive" href="#guide/demo">Run the demo →</a></article><article data-chapter="demo"><p>The demo generates two identities, changes the witness and verifies that the old pair fails under the new fingerprint.</p><div class="commands"><pre><code>go run ../cmd/tessera demo</code></pre><button class="small interactive" type="button" data-copy>Copy commands</button></div><a class="more interactive" href="#guide/pair">Pair two operators →</a></article><article data-chapter="pair"><p>This local rehearsal uses one computer and needs <code>jq</code>. For an independent check, each operator runs only its own key generation on its own host.</p><div class="commands"><pre><code>set -eu
 work=$(mktemp -d)
 go build -o &quot;$work/tessera&quot; ../cmd/tessera
@@ -310,12 +322,21 @@ witness_id=$(jq -er .result.public_id &quot;$work/witness-report.json&quot;)
   --owner &quot;$work/owner/public.json&quot; --owner-id &quot;$owner_id&quot; \
   --witness &quot;$work/witness/public.json&quot; --witness-id &quot;$witness_id&quot; \
   --out &quot;$work/pair.json&quot; &gt; &quot;$work/pair-report.json&quot;</code></pre><button class="small interactive" type="button" data-copy>Copy commands</button></div><a class="more" href="#inspector/owner">Inspect the pairing →</a></article></div>
-  <div class="foot between"><span>Go 1.26+ · ships inside Testis</span><a href="https://github.com/WillBeebe/testis/tree/main/tessera" target="_blank" rel="noopener">Read the README ↗</a></div>
+  <div class="foot between"><span>Go 1.26+ · historical Testis checkout</span><a href="https://github.com/WillBeebe/testis/tree/main/tessera" target="_blank" rel="noopener">Read the README ↗</a></div>
   <div class="notes"><details><summary>How do I verify a pair?</summary><p>Read the fingerprint from the pairing report and verify the file against it.</p><div class="commands"><pre><code>pin=$(jq -er .result.pair_sha256 &quot;$work/pair-report.json&quot;)
 &quot;$work/tessera&quot; verify --pair &quot;$work/pair.json&quot; --pair-sha256 &quot;$pin&quot;</code></pre><button class="small interactive" type="button" data-copy>Copy</button></div></details><details><summary>What does each command print?</summary><p>Each successful operation writes one <code>agent-report/v1</code> object on standard output. A failure writes an error on standard error and exits non-zero.</p></details></div>
 </section>
 </main>
-<footer class="between"><nav class="network" aria-label="Resources"><a href="../">Testis</a><a href="https://catena.fyi/" target="_blank" rel="noopener">Catena ↗</a><a href="https://nexum.fyi/" target="_blank" rel="noopener">Nexum ↗</a><a href="https://comlink.fyi/" target="_blank" rel="noopener">Comlink ↗</a><a href="https://nectere.fyi/" target="_blank" rel="noopener">Nectere ↗</a><a href="https://github.com/WillBeebe/testis/tree/main/tessera" target="_blank" rel="noopener">GitHub ↗</a><a href="./agents.md">agents.md</a></nav><span>Experimental · ships inside Testis</span></footer>
+<footer class="between"><nav class="network" aria-label="Resources">
+  <a href="https://catena.fyi/">Catena</a>
+  <a href="https://comlink.fyi/">Comlink</a>
+  <a href="https://nexum.fyi/">Nexum</a>
+  <a href="https://fari.fyi/">Fari</a>
+  <a href="https://nectere.fyi/">Nectere</a>
+  <a href="../index.html">Testis</a>
+  <a href="https://github.com/WillBeebe/testis/tree/main/tessera" target="_blank" rel="noopener">GitHub ↗</a>
+  <a href="./agents.md">agents.md</a>
+</nav><span>Archived · historical Testis checkout</span></footer>
 </div>
 </div>
 </body>

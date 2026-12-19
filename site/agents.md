@@ -7,7 +7,7 @@ An owner asks one specific witness to reproduce a result. Both sign their own ou
 
 ## Get Testis
 
-Use Git and Go 1.26 or newer. One checkout builds all three commands.
+Use Git and Go 1.26 or newer. This checkout includes historical copies of Tessera and Forma. For new work use https://github.com/WillBeebe/catena-kit/tree/main/speculum.
 
 ```sh
 git clone https://github.com/WillBeebe/testis.git

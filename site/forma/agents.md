@@ -1,5 +1,7 @@
 # Try Forma locally
 
+Archived. For new Forma builds, use https://github.com/WillBeebe/catena-kit/tree/main/speculum. These steps reproduce the historical workflow.
+
 Check that a local Go source file, target, Go version and build flags match a shared recipe, then build with fresh caches.
 
 - Source: https://github.com/WillBeebe/testis/tree/main/forma
@@ -7,7 +9,7 @@ Check that a local Go source file, target, Go version and build flags match a sh
 
 ## Get Forma
 
-Forma ships inside Testis. Use Git and Go 1.26 or newer, and run the examples from the `forma` directory.
+These examples use the historical Testis checkout. Use Git and Go 1.26 or newer, and run the examples from the `forma` directory.
 
 ```sh
 git clone https://github.com/WillBeebe/testis.git

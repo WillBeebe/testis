@@ -1,5 +1,7 @@
 # Try Tessera locally
 
+Archived. For new Tessera builds, use https://github.com/WillBeebe/catena-kit/tree/main/speculum. These steps reproduce the historical workflow.
+
 Record which public identity belongs to the owner and which to the independent witness, and verify the same pairing before comparing any work.
 
 - Source: https://github.com/WillBeebe/testis/tree/main/tessera
@@ -7,7 +9,7 @@ Record which public identity belongs to the owner and which to the independent w
 
 ## Get Tessera
 
-Tessera ships inside Testis. Use Git and Go 1.26 or newer, and run the examples from the `tessera` directory.
+These examples use the historical Testis checkout. Use Git and Go 1.26 or newer, and run the examples from the `tessera` directory.
 
 ```sh
 git clone https://github.com/WillBeebe/testis.git

@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f8f9fc" media="(prefers-color-scheme: light)">
-<title>Forma — Agree on the recipe before you compile</title>
+<meta name="theme-color" content="#080b13" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f6fa" media="(prefers-color-scheme: light)">
+<title>Forma (archived) — Agree on the recipe before you compile</title>
 <meta name="description" content="Check that a local Go source file, target, Go version and build flags match a shared recipe, then build with fresh caches.">
 <link rel="canonical" href="https://catena.fyi/testis/forma/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://catena.fyi/testis/forma/">
-<meta property="og:title" content="Forma — Agree on the recipe before you compile">
+<meta property="og:title" content="Forma (archived) — Agree on the recipe before you compile">
 <meta property="og:description" content="Check that a local Go source file, target, Go version and build flags match a shared recipe, then build with fresh caches.">
-<meta property="og:image" content="https://catena.fyi/testis/forma/favicon.png">
+<meta property="og:image" content="https://catena.fyi/favicon.png">
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="icon" type="image/png" href="./favicon.png" sizes="128x128">
@@ -23,18 +23,30 @@
 <body>
 <div class="site" data-page="lead" data-name="Forma" data-default="artifact" style="--accent-l:#5f6b0a;--accent-d:#d6e06a;--second-l:#2b5fc2;--second-d:#80afff">
 <a href="#main" class="skip">Skip to content</a>
+<div class="rail"><nav class="wrap network" aria-label="Ecosystem">
+  <a href="https://catena.fyi/">Catena</a>
+  <a href="https://comlink.fyi/">Comlink</a>
+  <a href="https://nexum.fyi/">Nexum</a>
+  <a href="https://fari.fyi/">Fari</a>
+  <a href="https://nectere.fyi/">Nectere</a>
+  <a class="engineering" href="https://catena.fyi/engineering.html">Engineering</a>
+  <a href="https://catena.fyi/#collection">Collection</a>
+  <a href="https://github.com/WillBeebe/testis/tree/main/forma" target="_blank" rel="noopener">GitHub ↗</a>
+</nav></div>
 <header><div class="wrap top">
 <a class="brand" href="#recipe" aria-label="Forma home">
 <svg aria-hidden="true" width="34" height="34" viewBox="0 0 36 36" fill="none" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"><path class="mk-a" d="M6 5v25h25"/><path class="mk-b" d="M13.5 12v10.5H24"/></svg>forma</a>
 <nav class="primary" aria-label="Forma">
   <a href="#recipe">Recipe</a><a href="#inspector">Inspector</a><a href="#guide">Guide</a>
 </nav>
-<nav class="network" aria-label="Ecosystem"><a href="../">Testis</a><a href="https://catena.fyi/" target="_blank" rel="noopener">Catena ↗</a><a href="https://nexum.fyi/" target="_blank" rel="noopener">Nexum ↗</a><a href="https://comlink.fyi/" target="_blank" rel="noopener">Comlink ↗</a><a href="https://nectere.fyi/" target="_blank" rel="noopener">Nectere ↗</a><a href="https://github.com/WillBeebe/testis/tree/main/forma" target="_blank" rel="noopener">GitHub ↗</a></nav>
 <a class="action" data-brief href="./agents.md"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M4 13H3a1 1 0 0 1-1-1V4a2 2 0 0 1 2-2h8a1 1 0 0 1 1 1v1"/></svg>Copy setup brief</a>
 </div></header>
 <div class="wrap shell">
+<p class="archive"><strong>Archived.</strong> For new Forma builds, use <a href="https://github.com/WillBeebe/catena-kit/tree/main/speculum">catena-kit/speculum</a>. This guide reproduces the historical workflow.</p>
 <div role="status" class="copy-status"></div>
 <textarea id="agent-instructions" class="brief-field" hidden readonly aria-label="Setup brief"># Try Forma locally
+
+Archived. For new Forma builds, use https://github.com/WillBeebe/catena-kit/tree/main/speculum. These steps reproduce the historical workflow.
 
 Check that a local Go source file, target, Go version and build flags match a shared recipe, then build with fresh caches.
 
@@ -43,7 +55,7 @@ Check that a local Go source file, target, Go version and build flags match a sh
 
 ## Get Forma
 
-Forma ships inside Testis. Use Git and Go 1.26 or newer, and run the examples from the `forma` directory.
+These examples use the historical Testis checkout. Use Git and Go 1.26 or newer, and run the examples from the `forma` directory.
 
 ```sh
 git clone https://github.com/WillBeebe/testis.git
@@ -76,7 +88,7 @@ Forma does not run the built program or sandbox the build. The operator must tru
 <noscript><p>Read the walkthrough below or <a href="./agents.md">open the setup brief</a>. The interactive checks need JavaScript.</p></noscript>
 <main id="main" tabindex="-1">
 <section class="view" id="recipe" aria-label="Recipe">
-  <div class="eyebrow lead">Ships inside Testis &nbsp; / &nbsp; Experiment</div>
+  <div class="eyebrow lead">Archived &nbsp; / &nbsp; Go CLI</div>
   <h1 tabindex="-1">Agree on the recipe before you compile.</h1>
   <p class="deck">Each operator picks a local Go source file. Forma checks that the source, target, Go version and build flags match a shared recipe, then builds with fresh caches. One changed byte stops the build before compilation.</p>
   <div class="panel">
@@ -168,7 +180,7 @@ Forma does not run the built program or sandbox the build. The operator must tru
       <a class="more inspect-link" href="#inspector/artifact">Inspect evidence →</a>
     </div>
   </div>
-  <div class="foot between"><a href="https://github.com/WillBeebe/testis/tree/main/forma" target="_blank" rel="noopener">View Forma in Testis ↗</a><a href="#guide">Run it locally →</a></div>
+  <div class="foot between"><a href="https://github.com/WillBeebe/testis/tree/main/forma" target="_blank" rel="noopener">View historical Forma source ↗</a><a href="#guide">Run it locally →</a></div>
   <div class="features"><div><h3>Stops before compiling</h3><p>A mismatch in even one recipe byte stops the build before compilation. Nothing is produced from inputs nobody agreed to.</p></div><div><h3>Fresh caches every time</h3><p>Each build starts from a private directory with modules, workspaces, proxies and inherited Go settings disabled.</p></div><div><h3>Compare reports, then bytes</h3><p>Each operator gets source, recipe and artifact digests in one report. Testis and Speculum compare the signed results.</p></div></div>
 </section>
 
@@ -231,7 +243,7 @@ Forma does not run the built program or sandbox the build. The operator must tru
       </div>
     </div>
   </div>
-  <div class="notes"><details><summary>What does a match establish?</summary><p>That two operators built from the same source bytes, recipe bytes, Go version and flags. The recipe does not authenticate the toolchain binary, and Forma does not sandbox the build. Use separate operators and independently verified digests when assessing reproducibility.</p></details><details><summary>Where does Forma live now?</summary><p>Inside Testis. Build with <code>go build ./cmd/forma</code> from the Testis checkout and import <code>github.com/WillBeebe/testis/forma</code>. The recipe format and report schema stay compatible.</p></details><details><summary>What can I build with it?</summary><p>A single Go source file that imports only the standard library. The recipe targets Linux on amd64 with CGO off.</p></details><details><summary>How do two operators use it?</summary><p>The first writes the recipe and compiles a local copy. The second reviews its own copy of the source, obtains the exact recipe bytes and runs the same build with fresh output paths. Both compare their reports.</p></details></div>
+  <div class="notes"><details><summary>What does a match establish?</summary><p>That two operators built from the same source bytes, recipe bytes, Go version and flags. The recipe does not authenticate the toolchain binary, and Forma does not sandbox the build. Use separate operators and independently verified digests when assessing reproducibility.</p></details><details><summary>Where does Forma live now?</summary><p>Build with <code>go build ./cmd/forma</code> from <a href="https://github.com/WillBeebe/catena-kit/tree/main/speculum">catena-kit/speculum</a> and import <code>github.com/WillBeebe/catena-kit/speculum/forma</code>. The recipe format and report schema stay compatible.</p></details><details><summary>What can I build with it?</summary><p>A single Go source file that imports only the standard library. The recipe targets Linux on amd64 with CGO off.</p></details><details><summary>How do two operators use it?</summary><p>The first writes the recipe and compiles a local copy. The second reviews its own copy of the source, obtains the exact recipe bytes and runs the same build with fresh output paths. Both compare their reports.</p></details></div>
 </section>
 
 <section class="view" id="guide" aria-label="Guide">
@@ -286,16 +298,25 @@ Forma does not run the built program or sandbox the build. The operator must tru
   </div>
   <div class="folio between"><h2>Run it locally</h2><span class="eyebrow interactive folio-step">Step 01 of 03</span></div>
   <nav class="chapters interactive" aria-label="Getting started"><a href="#guide/start"><i>01</i>Get Forma</a><a href="#guide/demo"><i>02</i>Run the demo</a><a href="#guide/recipe"><i>03</i>Share a recipe</a></nav>
-  <div class="chapters-body"><article data-chapter="start"><p>Forma ships inside Testis. Use Git and Go 1.26 or newer, and run the examples from the <code>forma</code> directory.</p><div class="commands"><pre><code>git clone https://github.com/WillBeebe/testis.git
+  <div class="chapters-body"><article data-chapter="start"><p>Forma historical Testis checkout. Use Git and Go 1.26 or newer, and run the examples from the <code>forma</code> directory.</p><div class="commands"><pre><code>git clone https://github.com/WillBeebe/testis.git
 cd testis/forma</code></pre><button class="small interactive" type="button" data-copy>Copy commands</button></div><a class="more interactive" href="#guide/demo">Run the demo →</a></article><article data-chapter="demo"><p>The demo compiles the example digest utility in a fresh directory and writes one <code>agent-report/v1</code> report. It leaves the executable unrun and discards the build directory.</p><div class="commands"><pre><code>go run ../cmd/forma demo</code></pre><button class="small interactive" type="button" data-copy>Copy commands</button></div><a class="more interactive" href="#guide/recipe">Share a recipe →</a></article><article data-chapter="recipe"><p>Write the recipe, then build a local copy from it. A second operator runs the same build command with the exact recipe bytes.</p><div class="commands"><pre><code>out=$(mktemp -d)
 go build -o &quot;$out/forma&quot; ../cmd/forma
 &quot;$out/forma&quot; plan --source examples/digest/main.go --out &quot;$out/recipe.json&quot;
 &quot;$out/forma&quot; build --source examples/digest/main.go --recipe &quot;$out/recipe.json&quot; --out &quot;$out/digest&quot;</code></pre><button class="small interactive" type="button" data-copy>Copy commands</button></div><a class="more" href="#inspector/source">Inspect the recipe →</a></article></div>
-  <div class="foot between"><span>Go 1.26+ · ships inside Testis</span><a href="https://github.com/WillBeebe/testis/tree/main/forma" target="_blank" rel="noopener">Read the README ↗</a></div>
+  <div class="foot between"><span>Go 1.26+ · historical Testis checkout</span><a href="https://github.com/WillBeebe/testis/tree/main/forma" target="_blank" rel="noopener">Read the README ↗</a></div>
   <div class="notes"><details><summary>How do I check the example’s behavior?</summary><p>Run the example on the current host. Its output should match the source digest from the plan.</p><div class="commands"><pre><code>go run ./examples/digest examples/digest/main.go</code></pre><button class="small interactive" type="button" data-copy>Copy</button></div></details><details><summary>How long do the tests take?</summary><p>The full suite compiles the example twice with separate caches and compares the bytes. Use <code>go test -short ./...</code> to skip those two cold builds.</p></details></div>
 </section>
 </main>
-<footer class="between"><nav class="network" aria-label="Resources"><a href="../">Testis</a><a href="https://catena.fyi/" target="_blank" rel="noopener">Catena ↗</a><a href="https://nexum.fyi/" target="_blank" rel="noopener">Nexum ↗</a><a href="https://comlink.fyi/" target="_blank" rel="noopener">Comlink ↗</a><a href="https://nectere.fyi/" target="_blank" rel="noopener">Nectere ↗</a><a href="https://github.com/WillBeebe/testis/tree/main/forma" target="_blank" rel="noopener">GitHub ↗</a><a href="./agents.md">agents.md</a></nav><span>Experimental · ships inside Testis</span></footer>
+<footer class="between"><nav class="network" aria-label="Resources">
+  <a href="https://catena.fyi/">Catena</a>
+  <a href="https://comlink.fyi/">Comlink</a>
+  <a href="https://nexum.fyi/">Nexum</a>
+  <a href="https://fari.fyi/">Fari</a>
+  <a href="https://nectere.fyi/">Nectere</a>
+  <a href="../index.html">Testis</a>
+  <a href="https://github.com/WillBeebe/testis/tree/main/forma" target="_blank" rel="noopener">GitHub ↗</a>
+  <a href="./agents.md">agents.md</a>
+</nav><span>Archived · historical Testis checkout</span></footer>
 </div>
 </div>
 </body>

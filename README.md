@@ -13,25 +13,32 @@
   <a href="site/agents.md">Agent Brief</a> ·
   <a href="#try-it">Try It</a> ·
   <a href="#run-a-reproduction">Run a Reproduction</a> ·
-  <a href="tessera/">Tessera</a> ·
-  <a href="forma/">Forma</a> ·
   <a href="#limits">Limits</a> ·
-  <a href="https://catena.fyi">Catena</a>
+  <a href="https://catena.fyi/testis/">Tier 1 · Catena collection</a>
+</p>
+
+<p align="center">
+  <a href="https://catena.fyi/">Catena</a> ·
+  <a href="https://comlink.fyi/">Comlink</a> ·
+  <a href="https://nexum.fyi/">Nexum</a> ·
+  <a href="https://fari.fyi/">Fari</a> ·
+  <a href="https://nectere.fyi/">Nectere</a> ·
+  <a href="https://catena.fyi/engineering.html">Engineering</a>
 </p>
 
 An owner asks a specific witness to reproduce a result. Both sign their own outputs for the same request. Testis checks the replies against the owner's chosen source, recipe and keys, then compares both files with [Speculum](https://github.com/WillBeebe/speculum).
 
-Testis is a Tier 1 tool in the [infrastructure for cooperation](https://github.com/WillBeebe/nexum/blob/main/docs/ECOSYSTEM_ROADMAP.md). It works offline. Operators choose their own transport and decide whether to do the work.
+Testis is a Tier 1 tool in the [infrastructure for cooperation](https://github.com/WillBeebe/catena/blob/main/ROADMAP.md). It works offline. Operators choose their own transport and decide whether to do the work.
 
-## One checkout for all three commands
+## Reproduction tools
 
-Testis now maintains [Tessera](tessera/) for identity pairing and [Forma](forma/) for recipe builds alongside the challenge verifier. The executable names, pair fingerprints, recipe format and report schemas remain compatible. Existing installations can use their original pins.
+For new builds, use [catena-kit/speculum](https://github.com/WillBeebe/catena-kit/tree/main/speculum). It includes the Testis verifier, Tessera for identity pairing and Forma for recipe builds. From that directory:
 
 ```sh
 go build -o ./bin/ ./cmd/testis ./cmd/tessera ./cmd/forma
 ```
 
-For Go imports, use `github.com/WillBeebe/testis/tessera` and `github.com/WillBeebe/testis/forma`. The root package retains `testis.Pair` and delegates its validation to Tessera.
+This checkout keeps the historical [Tessera](tessera/) and [Forma](forma/) sources for existing pins. The commands below use this checkout.
 
 ## Try it
 
@@ -42,7 +49,7 @@ go run ./cmd/testis demo
 go test -race ./...
 ```
 
-The [five-project exercise](https://github.com/WillBeebe/casus#run-the-five-project-exercise) builds the same Go program twice and demonstrates recovery, disagreement, replay rejection and delivery.
+The [five-project exercise](https://github.com/WillBeebe/catena/tree/main/conformance) builds the same Go program twice and demonstrates recovery, disagreement, replay rejection and delivery.
 
 ## Run a reproduction
 
@@ -101,4 +108,4 @@ Each command prints one `agent-report/v1` object to stdout. Errors also produce 
 
 ## Website
 
-The static site for Testis, with pages for Tessera and Forma, lives in [site/](site/) and has no dependencies. Check it with `python3 site/build.py --check`, or run `python3 site/build.py` and serve `site/dist`. To deploy, set the Vercel root directory to `site`.
+The static site for Testis, with archived pages for Tessera and Forma, lives in [site/](site/) and has no dependencies. Check it with `python3 site/build.py --check`, or run `python3 site/build.py` and serve `site/dist`. For a standalone Vercel build, set the root directory to `site`. The Catena route opens the collection entry instead.
