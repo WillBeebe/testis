@@ -49,7 +49,7 @@ go run ./cmd/testis demo
 go test -race ./...
 ```
 
-The [five-project exercise](https://github.com/WillBeebe/catena/tree/main/conformance) builds the same Go program twice and demonstrates recovery, disagreement, replay rejection and delivery.
+See the [Catena ecosystem roadmap](https://github.com/WillBeebe/catena/blob/main/ROADMAP.md#two-host-checks) for two-host reproduction and delivery checks.
 
 ## Run a reproduction
 
