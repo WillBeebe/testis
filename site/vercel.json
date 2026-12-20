@@ -21,18 +21,6 @@
       "headers": [
         { "key": "Content-Type", "value": "text/markdown; charset=utf-8" }
       ]
-    },
-    {
-      "source": "/tessera/agents.md",
-      "headers": [
-        { "key": "Content-Type", "value": "text/markdown; charset=utf-8" }
-      ]
-    },
-    {
-      "source": "/forma/agents.md",
-      "headers": [
-        { "key": "Content-Type", "value": "text/markdown; charset=utf-8" }
-      ]
     }
   ]
 }

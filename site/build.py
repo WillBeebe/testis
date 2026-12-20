@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 # Folders that hold a page, relative to this directory.
-PAGES = (".", "tessera", "forma")
+PAGES = (".",)
 SHARED = ("style.css", "site.js", "favicon.ico", "robots.txt", "sitemap.xml")
 PER_PAGE = ("index.html", "agents.md", "logo.svg", "favicon.svg", "favicon.png")
 CONFIG = "vercel.json"  # read by the host from this directory, so it is checked but not published

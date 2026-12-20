@@ -108,4 +108,4 @@ Each command prints one `agent-report/v1` object to stdout. Errors also produce 
 
 ## Website
 
-The static site for Testis, with archived pages for Tessera and Forma, lives in [site/](site/) and has no dependencies. Check it with `python3 site/build.py --check`, or run `python3 site/build.py` and serve `site/dist`. For a standalone Vercel build, set the root directory to `site`. The Catena route opens the collection entry instead.
+The static site for Testis lives in [site/](site/) and has no dependencies. Check it with `python3 site/build.py --check`, or run `python3 site/build.py` and serve `site/dist`. For a standalone Vercel build, set the root directory to `site`. The Catena route opens the collection entry instead.
